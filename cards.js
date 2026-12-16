@@ -45,7 +45,7 @@
     if (!files[id]) continue;
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = 'Save quote image ↓';
+    button.textContent = 'Create quote image';
     panel.querySelector('.share-controls').append(button);
     button.addEventListener('click', async () => {
       button.disabled = true;
@@ -57,12 +57,18 @@
         const card = draw(panel.dataset.shareText, files[id], bird);
         const link = document.createElement('a');
         link.download = 'Orion-Saint-' + id + '.png';
-        link.href = card.toDataURL('image/png');
-        document.body.append(link);
-        link.click();
-        link.remove();
-        status.textContent = 'Quote image ready · PNG · 1080 × 1350';
-        window.dosTrack?.('quote_saved', {passage:id}, id);
+        const blob = await new Promise(resolve => card.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Image unavailable');
+        link.href = URL.createObjectURL(blob);
+        link.textContent = 'Download PNG ↓';
+        link.addEventListener('click', () => window.dosTrack?.('quote_saved', {passage:id}, id));
+        const preview = new Image();
+        preview.src = link.href;
+        preview.alt = panel.dataset.shareText + ' — Orion Saint';
+        preview.style.cssText = 'display:block;width:100%;max-width:22rem;height:auto;margin:1rem 0';
+        status.after(preview);
+        button.replaceWith(link);
+        status.textContent = '1080 × 1350 PNG · Download above or press and hold the image to save.';
       } catch {
         status.textContent = 'Could not save this image. You can still copy the passage link.';
       } finally { button.disabled = false; }
