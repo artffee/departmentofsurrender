@@ -77,7 +77,18 @@
       $('retry-checkout').hidden = false;
     }
   }
+  function showReadingOptions() {
+    $('quantity-controls').hidden = true;
+    document.querySelector('#checkout .total').hidden = true;
+    $('paypal-buttons').hidden = true;
+    $('reading-options').hidden = false;
+  }
+
   async function init() {
+    $('reading-options').hidden = true;
+    $('quantity-controls').hidden = false;
+    document.querySelector('#checkout .total').hidden = false;
+    $('paypal-buttons').hidden = false;
     state.ready = false;
     lock(true);
     $('retry-checkout').hidden = true;
@@ -95,7 +106,8 @@
       $('edition-format').textContent = 'Digital edition · ' + state.currency;
       sync(true);
       if (!config.checkoutReady || !config.clientId) {
-        message('Online checkout is temporarily unavailable. Please check back soon.');
+        showReadingOptions();
+        message('Sales are paused. Three passages are free to read without signing up.');
         return;
       }
       message('Loading secure checkout…');
@@ -122,6 +134,7 @@
       $('checkout-note').hidden = false;
       message(config.env === 'sandbox' ? 'Test checkout — no real payment will be taken.' : '');
     } catch (error) {
+      showReadingOptions();
       message('Checkout could not load. Please check your connection and try again.');
       retryAction = init; $('retry-checkout').textContent = 'Try again'; $('retry-checkout').hidden = false;
     }

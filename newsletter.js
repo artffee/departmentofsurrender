@@ -21,10 +21,25 @@
     const status = document.querySelector('#enlist-status');
     const fieldset = form.querySelector('fieldset');
     const button = form.querySelector('button[type="submit"]');
+    function showBulletin(message) {
+      fieldset.hidden = true;
+      status.textContent = message;
+      const link = document.createElement('a');
+      link.className = 'button button-primary';
+      link.href = '/bulletin.html';
+      link.textContent = 'Read the bulletin →';
+      form.prepend(link);
+      const copy = form.closest('.enlist')?.querySelector('.enlist-copy');
+      if (copy) {
+        copy.querySelector('h3').textContent = 'Department updates';
+        copy.querySelector('p:not(.eyebrow)').textContent = 'Officer Pemberton’s bulletin is open to everyone. No email required.';
+        copy.querySelector('.enlist-note').hidden = true;
+      }
+    }
     request().then(data => {
       if (data.ready) { fieldset.disabled = false; status.textContent = ''; }
-      else status.textContent = messages.newsletter_unavailable;
-    }).catch(() => { status.textContent = 'Enlistment could not load. Please refresh this page to try again.'; });
+      else showBulletin('Email signups are paused.');
+    }).catch(() => { showBulletin('Could not check email signup. Refresh to try again.'); });
     form.addEventListener('submit', async event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
