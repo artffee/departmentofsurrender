@@ -26,6 +26,8 @@
       let data;
       if (name === 'sample_opened' && passages.has(properties.passage) && ['reading-room', 'transmission'].includes(properties.source)) {
         data = { passage: properties.passage, source: properties.source };
+       } else if (name === 'quote_saved' && passages.has(properties.passage)) {
+        data = { passage: properties.passage };
       } else if (name === 'subscription_confirmed') {
         data = { source: 'email-confirmation' };
       } else if (name === 'checkout_started' && ['live', 'sandbox'].includes(properties.environment) && Number.isInteger(properties.quantity) && properties.quantity >= 1 && properties.quantity <= 10) {
