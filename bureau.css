@@ -67,3 +67,44 @@ summary{cursor:pointer;padding:12px 0}
 button:disabled{opacity:.7;cursor:wait}
 #menu a[href="#passport"]{color:var(--gold)}
 #menu a[href="#passport"][aria-current]{color:var(--ink)}
+
+.switchboard{display:grid;grid-template-columns:minmax(235px,1fr) 1fr;gap:26px;align-items:center}
+.phone{width:min(100%,320px);margin:0 auto}
+.phone svg{width:100%;display:block;filter:drop-shadow(0 5px 3px #24150450)}
+.dial{width:95%;aspect-ratio:1;border-radius:50%;position:relative;margin:-3% auto 20px;background:radial-gradient(circle,#281e15 34%,#be9254 35%,#e0c58c 37%,#ad8549 39%,#d8b67a 62%,#7d5832 63%,#171411 64%,#3f372d 68%,#130e0c 69%);box-shadow:0 6px 0 #120e0c,0 13px 15px #52361650}
+.dial .digit{width:18%;aspect-ratio:1;padding:0;min-height:0;position:absolute;transform:translate(-50%,-50%);border-radius:50%;font:bold 23px Georgia;color:#251811;background:#fff2cf;border:3px solid #31251b;box-shadow:inset 1px 3px 4px #40210070,0 1px 2px #fff7}
+.dial .digit:active,.dial .digit:hover{background:#842514;color:white}
+.dial output{position:absolute;inset:30%;border-radius:50%;display:grid;place-items:center;color:#ffdd93;font:bold 29px monospace;letter-spacing:3px;background:radial-gradient(#382617,#0f0b09);border:4px double #bd985a}
+.phone .row{justify-content:center}
+#call{background:#862215}
+.lines p{border-bottom:1px dotted #93734f;padding:9px 0;margin:0;font:18px/1.35 Georgia,serif}
+.lines b{font:bold 19px monospace;display:block;margin-bottom:3px}
+#voice{width:100%}
+#transcript{font:italic 22px/1.4 Georgia,serif}
+.curtain{margin-top:24px;padding:24px 12px;color:#ffe1a3;background:linear-gradient(90deg,transparent 0%,#220904e8 28%,#220904e8 72%,transparent),repeating-linear-gradient(90deg,#360a05,#982d1d 13px,#490e08 24px,#310905 29px);box-shadow:inset 0 0 32px #160907;border-block:5px double #be9254;text-align:center}
+.curtain span{font-size:12px;letter-spacing:.14em}
+.curtain strong{display:block;color:#ffefd6;font:italic 32px/1.05 Georgia,serif;margin:14px auto}
+.plain{color:var(--ink);border-color:#75694e;background:transparent}
+.plain:hover{background:#dec897}
+#work select{font:inherit;padding:12px;width:100%;margin:6px 0 20px;color:var(--ink);background:#fff9e9;border:1px solid #76674c}
+#work fieldset{margin:18px 0;min-width:0;border:1px solid #867758;padding:8px 14px}
+#work fieldset label{display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer;min-height:44px}
+#work input[type=checkbox]{width:21px;height:21px;margin:0;flex-shrink:0;accent-color:#922f21}
+#result{margin:22px 0}
+#proof{display:block;width:100%;margin-bottom:20px;box-shadow:0 5px 12px #362b2140}
+#menu{grid-template-columns:minmax(0,1fr)}
+#menu a{padding:10px 8px;min-height:46px}
+#menu a[href="#phone"],#menu a[href="#booth"],#menu a[href="#resign"],#menu a[href="#member"]{border-left:2px solid #db9457}
+@media(max-width:850px){#menu{grid-template-columns:repeat(2,minmax(0,1fr))}#menu a{padding:6px 4px;line-height:1.25;overflow-wrap:anywhere;min-height:45px}}
+@media(max-width:620px),(min-width:851px) and (max-width:970px){
+.switchboard{grid-template-columns:1fr;gap:14px}
+.lines{grid-row:1;display:grid;grid-template-columns:repeat(2,1fr);column-gap:13px}
+.lines small,.lines details{grid-column:1/-1}
+.lines p{font-size:16px}
+}
+@media print{
+ body:has(#result:not([hidden])){background:white}
+ body:has(#result:not([hidden])) :is(header,.mast,nav,footer,.bottom,#reply,#desk>.row,#desk h2,#work>p,#work form,#result .row){display:none}
+ body:has(#result:not([hidden])) :is(main,.layout,#desk,#result){display:block;width:100%;margin:0;padding:0;min-height:0;box-shadow:none;background:white}
+ #proof{max-height:90vh;object-fit:contain;box-shadow:none;margin:0}
+}
