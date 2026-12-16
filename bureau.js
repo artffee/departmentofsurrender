@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const rooms = {emergency:'Emergency button',oracle:'Flamingo oracle',test:'Overthinking test',shred:'Paper shredder',wheel:'Advice wheel',files:'Classified files',watch:'The 4:17 mystery',hunt:'Find the birds',certificate:'Certificate',passport:'Passport'};
 const ids = Object.keys(rooms), desk = $('desk');
-let room, audio, sound = false, timer, last = {};
+let certUrl, room, audio, sound = false, timer, last = {};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const stamps = new Set();
 function found(n) {
@@ -73,7 +73,7 @@ const cases=[
 ];
 function certificate(name) {
   const c=$('cert'),ctx=c.getContext('2d');
-  c.hidden=false;
+  c.hidden=true;
   ctx.fillStyle='#fff5da';ctx.fillRect(0,0,1500,1050);
   ctx.strokeStyle='#483725';ctx.lineWidth=5;ctx.strokeRect(38,38,1424,974);ctx.lineWidth=2;ctx.strokeRect(53,53,1394,944);
   function line(text,font,y,color='#292018'){
@@ -87,11 +87,19 @@ function certificate(name) {
   line('Effective immediately. No appeal necessary.','36px Georgia',743);
   line('APPROVED   /   OFFICER PEMBERTON   /   04:17','bold 38px monospace',865,'#922f21');
   line('THE ORION PROTOCOL   •   ORION SAINT   •   departmentofsurrender.com','26px monospace',951);
-  $('save').href=c.toDataURL('image/png');$('save').hidden=false;
+  const preview=$('preview'),save=$('save');
+  c.toBlob(blob=>{
+    if(!blob || !save.isConnected || $('entry').value.trim()!==name)return;
+    if(certUrl)URL.revokeObjectURL(certUrl);
+    certUrl=URL.createObjectURL(blob);
+    preview.src=save.href=certUrl;
+    preview.hidden=save.hidden=false;
+  },'image/png');
   reply('Approved. Please display somewhere your inner critic can see it.');
 }
 function openRoom(scroll=true){
   clearTimeout(timer);
+  if(certUrl){URL.revokeObjectURL(certUrl);certUrl=null;}
   room=ids.includes(location.hash.slice(1))?location.hash.slice(1):'emergency';
   refresh();
   let i=ids.indexOf(room);
@@ -176,9 +184,9 @@ function openRoom(scroll=true){
     reply([1,2,3].filter(found).length+' / 3 recovered.'+(stamps.has('hunt')?' The Bird denies all involvement.':''),false);
     break;
   case 'certificate':
-    work.innerHTML='<p>A fictional release from the obligation to have it all figured out. Use a name or nickname. It stays in your browser.</p>'+form('Issued to','Issue my certificate',38)+'<canvas id="cert" width="1500" height="1050" hidden aria-label="Personalized certificate of surrender"></canvas><a class="action" id="save" download="Certificate-of-Surrender.png" hidden>Download certificate ↓</a>';
+    work.innerHTML='<p>A fictional release from the obligation to have it all figured out. Use a name or nickname. It stays in your browser.</p>'+form('Issued to','Issue my certificate',38)+'<canvas id="cert" width="1500" height="1050" hidden aria-label="Personalized certificate of surrender"></canvas><img id="preview" alt="Your certificate of surrender" style="width:100%;height:auto;margin:16px 0" hidden><a class="action" id="save" download="Certificate-of-Surrender.png" hidden>Download certificate ↓</a>';
     submit(certificate);
-    $('entry').oninput=()=>{$('save').hidden=true;$('cert').hidden=true;$('reply').textContent=''};
+    $('entry').oninput=()=>{$('save').hidden=true;$('preview').hidden=true;$('reply').textContent=''};
     break;
   case 'passport':
     work.innerHTML='<p>'+stamps.size+' / 10 stamps. Your first visit to this counter earns the passport stamp. Select any missing stamp to visit its counter.</p><div class="stamps">'+ids.map(id=>'<a href="#'+id+'" class="'+(stamps.has(id)?'done':'')+'">'+(stamps.has(id)?'✓ ':'')+rooms[id]+'</a>').join('')+'</div>';
